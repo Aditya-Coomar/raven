@@ -44,6 +44,18 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+## Code quality
+
+Run `npm run check` in CI and before opening a pull request. ESLint treats
+warnings as failures. Prettier checks formatting across the repository.
+
+ESLint allows 300 lines per file and 60 per function, excluding blank lines
+and comments. Functions can have up to five parameters, three levels of nesting,
+and a cyclomatic complexity of 10. Prefix intentionally unused parameters with
+`_`. Unused imports, locals, and catch bindings fail linting.
+
+Run `npm run lint:fix` to apply ESLint fixes and `npm run format` to format files.
+
 ## Run tests
 
 ```bash

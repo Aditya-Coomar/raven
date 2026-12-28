@@ -5,6 +5,16 @@ export const config = {
   logger: {
     format: process.env.LOG_FORMAT ?? 'pretty',
   },
+  storage: {
+    endpoint: process.env.S3_ENDPOINT ?? 'http://localhost:3900',
+    region: process.env.S3_REGION ?? 'garage',
+    bucket: process.env.S3_BUCKET ?? 'raven',
+    signedUrlTtlSeconds: Number(process.env.S3_SIGNED_URL_TTL_SECONDS ?? 900),
+    credentials: {
+      accessKeyId: process.env.S3_ACCESS_KEY_ID ?? '',
+      secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? '',
+    },
+  },
   rabbitmq: {
     hostname: process.env.RABBITMQ_HOST ?? 'localhost',
     port: Number(process.env.RABBITMQ_PORT ?? 5672),

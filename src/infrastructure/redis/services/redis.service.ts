@@ -1,13 +1,16 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { Redis } from 'ioredis';
 import { config } from 'src/config';
+import { LoggerService } from 'src/infrastructure/logger/logger.service';
 
 @Injectable()
 export class RedisService {
   readonly client = new Redis({ ...config.redis, lazyConnect: true });
 
-  constructor() {
-    this.client.on('error', (error) => Logger.error(error, RedisService.name));
+  constructor(logger: LoggerService) {
+    this.client.on('error', (error: Error) => {
+      logger.error(error, error.stack, RedisService.name);
+    });
   }
 
   async onModuleInit() {

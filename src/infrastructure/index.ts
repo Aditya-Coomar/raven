@@ -1,3 +1,4 @@
+export * from './broker/broker.module';
 export * from './logger/logger.module';
 export * from './logger/logger.service';
 export * from './redis/redis.module';

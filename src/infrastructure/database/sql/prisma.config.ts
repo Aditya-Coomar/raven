@@ -2,7 +2,8 @@ import { defineConfig } from 'prisma/config';
 import { config } from 'src/config';
 
 function datasource() {
-  const { host, port, user, password, database, provider } = config.database.sql;
+  const { host, port, user, password, database, provider } =
+    config.database.sql;
   const url = new URL(`${provider}://${host}`);
   url.port = String(port);
   url.username = user;

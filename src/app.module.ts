@@ -1,8 +1,13 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule, LoggerModule, RedisModule } from './infrastructure';
+import {
+  BrokerModule,
+  DatabaseModule,
+  LoggerModule,
+  RedisModule,
+} from './infrastructure';
 
 @Module({
-  imports: [LoggerModule, DatabaseModule, RedisModule],
+  imports: [LoggerModule, DatabaseModule, RedisModule, BrokerModule],
   controllers: [],
   providers: [],
 })

@@ -7,7 +7,12 @@ import tseslint from 'typescript-eslint';
 const lineOptions = { skipBlankLines: true, skipComments: true };
 
 export default defineConfig(
-  globalIgnores(['dist/**', 'coverage/**']),
+  globalIgnores([
+    'dist/**',
+    'coverage/**',
+    '.github/**',
+    'src/infrastructure/database/sql/generated/**',
+  ]),
   js.configs.recommended,
   {
     plugins: { import: importX },
@@ -52,10 +57,6 @@ export default defineConfig(
       ],
       '@typescript-eslint/no-shadow': 'error',
       '@typescript-eslint/no-unnecessary-condition': 'error',
-      '@typescript-eslint/explicit-function-return-type': [
-        'error',
-        { allowExpressions: true },
-      ],
       // Nest modules can carry their entire definition in decorator metadata.
       '@typescript-eslint/no-extraneous-class': [
         'error',

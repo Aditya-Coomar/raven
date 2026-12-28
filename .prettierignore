@@ -1,3 +1,5 @@
+.github/
+src/infrastructure/database/sql/generated/
 dist/
 coverage/
 package-lock.json

@@ -2,6 +2,7 @@
 /dist
 /node_modules
 /build
+/src/infrastructure/database/sql/generated/
 
 # TypeScript build cache
 *.tsbuildinfo

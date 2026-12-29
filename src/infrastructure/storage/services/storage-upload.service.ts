@@ -11,7 +11,7 @@ export class StorageUploadService {
   upload(key: string, body: Buffer, contentType?: string) {
     return this.storage.client.send(
       new PutObjectCommand({
-        Bucket: this.storage.bucket,
+        Bucket: config.storage.bucket,
         Key: key,
         Body: body,
         ContentType: contentType,
@@ -21,7 +21,7 @@ export class StorageUploadService {
 
   getUploadUrl(key: string, contentType?: string) {
     const command = new PutObjectCommand({
-      Bucket: this.storage.bucket,
+      Bucket: config.storage.bucket,
       Key: key,
       ContentType: contentType,
     });

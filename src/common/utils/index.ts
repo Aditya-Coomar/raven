@@ -1,1 +1,1 @@
-// base file for common code
+export * from './create-zod-dto';

@@ -1,4 +1,9 @@
 import { Module } from '@nestjs/common';
+import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { GlobalExceptionFilter } from './common/filters';
+import { ResponseInterceptor } from './common/interceptors';
+import { RequestLoggingMiddleware } from './common/middlewares';
+import { ZodValidationPipe } from './common/pipes';
 import {
   BrokerModule,
   DatabaseModule,
@@ -16,6 +21,11 @@ import {
     StorageModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [
+    RequestLoggingMiddleware,
+    { provide: APP_PIPE, useClass: ZodValidationPipe },
+    { provide: APP_FILTER, useClass: GlobalExceptionFilter },
+    { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
+  ],
 })
 export class AppModule {}

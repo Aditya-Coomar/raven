@@ -1,1 +1,1 @@
-// base file for common code
+export * from './zod-validation.pipe';

@@ -10,13 +10,13 @@ export class StorageDownloadService {
 
   download(key: string) {
     return this.storage.client.send(
-      new GetObjectCommand({ Bucket: this.storage.bucket, Key: key }),
+      new GetObjectCommand({ Bucket: config.storage.bucket, Key: key }),
     );
   }
 
   getDownloadUrl(key: string) {
     const command = new GetObjectCommand({
-      Bucket: this.storage.bucket,
+      Bucket: config.storage.bucket,
       Key: key,
     });
     return getSignedUrl(this.storage.client, command, {

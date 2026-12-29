@@ -23,7 +23,6 @@ export class GlobalExceptionFilter extends BaseExceptionFilter {
     const request = host.switchToHttp().getRequest<Request>();
     const entry = {
       message: exception.message,
-      requestId: request.requestId,
       method: request.method,
       path: request.path,
       status,

@@ -5,6 +5,7 @@ import {
   format,
   transports,
 } from 'winston';
+import { requestIdStorage } from 'src/common/utils/request-id';
 import { config } from 'src/config';
 
 export class LoggerService extends WinstonLogger {
@@ -13,6 +14,13 @@ export class LoggerService extends WinstonLogger {
       levels: { fatal: -1, ...winstonConfig.npm.levels },
       format: format.combine(
         format.timestamp(),
+        format((entry) => {
+          const requestId = requestIdStorage.getStore();
+          if (requestId) {
+            return { ...entry, requestId };
+          }
+          return entry;
+        })(),
         config.logger.format === 'json'
           ? format.json()
           : utilities.format.nestLike('Raven', { prettyPrint: true }),
